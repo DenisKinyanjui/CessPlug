@@ -8,7 +8,38 @@ interface ChamaGroup {
   weeklyContribution: number;
   currentWeek: number;
   currentTurnPosition: number;
-  members: Array<{ userId: string; position: number; name?: string }>;
+  members: Array<{
+    userId: string | { _id: string; name?: string; phone?: string };
+    position: number;
+    name?: string;
+    userName?: string;
+  }>;
+  currentWeekStats?: {
+    totalContributed: number;
+    expectedTotal: number;
+    remainingAmount: number;
+    contributionPercentage: number;
+  };
+  currentUserContribution?: {
+    amount: number;
+    paid: boolean;
+    paidAt?: string;
+    transactionId?: string;
+  } | null;
+  contributionHistory?: Array<{
+    _id: string;
+    amount: number;
+    weekNumber: number;
+    paid: boolean;
+    paidAt?: string;
+    transactionId?: string;
+    createdAt: string;
+  }>;
+  pendingPayment?: {
+    checkoutRequestId?: string;
+    status: 'pending';
+    cancelRequestedAt?: string | null;
+  } | null;
   userPosition?: number;
   joinedAt?: string;
 }
@@ -18,6 +49,8 @@ interface ChamaEligibility {
   reason: string;
   maxRedemptionAmount?: number;
   userPosition?: number;
+  totalAllowance?: number;
+  alreadyRedeemed?: number;
 }
 
 interface ChamaState {

@@ -2,6 +2,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 import { Provider } from "react-redux";
@@ -31,8 +32,6 @@ import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
-import MyChamas from "./pages/MyChamas";
-import ChamaDetail from "./pages/ChamaDetail";
 
 
 const AppContent = () => {
@@ -81,12 +80,20 @@ const AppContent = () => {
             </RequireAuth>
           }
         />
+        <Route
+          path="/profile/chama/:id"
+          element={
+            <RequireAuth>
+              <Profile />
+            </RequireAuth>
+          }
+        />
 
         <Route
           path="/chamas"
           element={
             <RequireAuth>
-              <MyChamas />
+              <Navigate to="/profile?section=chamas" replace />
             </RequireAuth>
           }
         />
@@ -95,7 +102,7 @@ const AppContent = () => {
           path="/chama/:id"
           element={
             <RequireAuth>
-              <ChamaDetail />
+              <Profile />
             </RequireAuth>
           }
         />

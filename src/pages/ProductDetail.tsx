@@ -357,13 +357,6 @@ const ProductDetail: React.FC = () => {
                       <Plus size={16} />
                     </button>
                   </div>
-                  <span
-                    className={`text-sm font-medium ${
-                      product.stock > 0 ? "text-green-600" : "text-red-600"
-                    }`}
-                  >
-                    {product.stock > 0 ? ` available in stock` : "Out of stock"}
-                  </span>
                 </div>
               </div>
 
@@ -373,8 +366,7 @@ const ProductDetail: React.FC = () => {
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <button
                       onClick={handleAddToCart}
-                      disabled={product.stock <= 0}
-                      className="flex items-center justify-center space-x-3 py-3 px-6 border-2 border-orange-600 text-orange-600 rounded-lg font-semibold hover:bg-orange-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center space-x-3 py-3 px-6 border-2 border-orange-600 text-orange-600 rounded-lg font-semibold hover:bg-orange-50 transition-colors"
                     >
                       <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
                       <span className="hidden sm:inline">Add to Cart</span>
@@ -383,8 +375,7 @@ const ProductDetail: React.FC = () => {
 
                     <button
                       onClick={handleBuyNow}
-                      disabled={product.stock <= 0}
-                      className="flex items-center justify-center space-x-3 py-3 px-6 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 text-white rounded-lg font-semibold transition-colors shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center space-x-3 py-3 px-6 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 text-white rounded-lg font-semibold transition-colors shadow-sm hover:shadow-md"
                     >
                       <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
                       <span className="hidden sm:inline">Order Now</span>
@@ -393,8 +384,7 @@ const ProductDetail: React.FC = () => {
 
                     <button
                       onClick={handleRedeemWithChama}
-                      disabled={product.stock <= 0}
-                      className="hidden sm:flex items-center justify-center space-x-3 py-3 px-6 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="hidden sm:flex items-center justify-center space-x-3 py-3 px-6 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors"
                       title="Redeem with your chama group credit"
                     >
                       <Gift className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -404,8 +394,7 @@ const ProductDetail: React.FC = () => {
                   {/* Mobile chama button - shown full width on small screens */}
                   <button
                     onClick={handleRedeemWithChama}
-                    disabled={product.stock <= 0}
-                    className="sm:hidden w-full flex items-center justify-center space-x-3 mt-3 py-3 px-6 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="sm:hidden w-full flex items-center justify-center space-x-3 mt-3 py-3 px-6 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors"
                     title="Redeem with your chama group credit"
                   >
                     <Gift className="w-4 h-4" />

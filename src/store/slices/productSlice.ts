@@ -10,7 +10,6 @@ export interface Product {
   brand: string;
   rating: number;
   reviews: number;
-  inStock: boolean;
   isNew?: boolean;
   discount?: number;
   tags?: string[];

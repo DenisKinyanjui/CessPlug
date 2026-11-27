@@ -19,7 +19,6 @@ export interface Product {
     name: string;
     slug: string;
   };
-  stock: number;
   rating: number;
   numReviews: number;
   isFlashDeal: boolean;
@@ -53,8 +52,6 @@ export interface ProductFilters {
   minPrice?: number;
   maxPrice?: number;
   
-  // Availability filters
-  inStock?: boolean;
   flashDeals?: boolean;
   newArrivals?: boolean;
   featured?: boolean;
@@ -135,7 +132,6 @@ export interface CreateProductData {
   images: string[];
   brand: string;
   category: string;
-  stock: number;
   specifications?: {
     key: string;
     value: string;
@@ -162,7 +158,6 @@ export interface ProductSpecification {
 export interface ProductWithComputedFields extends Product {
   finalPrice: number;
   discountPercentage: number;
-  isInStock: boolean;
   isOnSale: boolean;
   popularityScore: number;
 }
@@ -195,9 +190,6 @@ export interface AdvancedProductFilters extends ProductFilters {
     min: number;
     max: number;
   };
-  
-  // Availability options
-  availability?: 'all' | 'inStock' | 'outOfStock' | 'lowStock';
   
   // Date range filters
   dateRange?: {
@@ -293,7 +285,6 @@ export interface ProductCardConfig {
   showBrand: boolean;
   showCategory: boolean;
   showDiscount: boolean;
-  showStock: boolean;
   showQuickView: boolean;
   showWishlist: boolean;
   showCompare: boolean;

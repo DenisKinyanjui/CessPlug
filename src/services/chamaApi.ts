@@ -22,10 +22,20 @@ const checkChamaEligibility = async (id: string) => {
   return response.data.data || response.data;
 };
 
+const initiateChamaContribution = async (
+  id: string,
+  data: { amount: number; phoneNumber: string }
+) => {
+  const response = await axiosInstance.post(`/chamas/${id}/contributions/stkpush`, data);
+  return response.data;
+};
+
 const chamaApi = {
   getMyChamas,
   getChamaById,
   checkChamaEligibility,
+  initiateChamaContribution,
 };
 
 export default chamaApi;
+export { checkChamaEligibility, initiateChamaContribution };

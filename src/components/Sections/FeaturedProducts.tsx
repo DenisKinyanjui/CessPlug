@@ -136,7 +136,6 @@ const FeaturedProducts: React.FC = () => {
                 rating: product.rating,
                 reviews: product.numReviews,
                 discount: product.discount,
-                inStock: product.stock > 0,
                 isNew: product.isNewArrival || false,
               }}
             />

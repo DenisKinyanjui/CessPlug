@@ -21,12 +21,14 @@ export interface PaymentStatus {
   success: boolean;
   data?: {
     status: 'pending' | 'completed' | 'failed';
-    orderId: string;
+    orderId: string | null;
+    chamaGroupId?: string;
     amount: number;
     phoneNumber: string;
     mpesaReceiptNumber?: string;
     transactionDate?: string;
     failureReason?: string;
+    cancellationRequested?: boolean;
   };
   message?: string;
 }
@@ -40,5 +42,10 @@ export const initiateSTKPush = async (data: STKPushRequest): Promise<STKPushResp
 // Check payment status
 export const checkPaymentStatus = async (checkoutRequestId: string): Promise<PaymentStatus> => {
   const response = await axiosInstance.get(`/mpesa/payment-status/${checkoutRequestId}`);
+  return response.data;
+};
+
+export const cancelChamaPayment = async (checkoutRequestId: string): Promise<PaymentStatus> => {
+  const response = await axiosInstance.post(`/mpesa/payment-cancel/${checkoutRequestId}`);
   return response.data;
 };

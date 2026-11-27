@@ -17,7 +17,6 @@ interface Product {
   rating: number;
   reviews: number;
   discount: number;
-  inStock: boolean;
   isNew: boolean;
 }
 
@@ -87,7 +86,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
       rating: backendProduct.rating,
       reviews: backendProduct.numReviews,
       discount: backendProduct.discount,
-      inStock: backendProduct.stock > 0,
       isNew: backendProduct.isNewArrival
     };
   }, [product]);
@@ -184,11 +182,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
               {discountPercentage}% OFF
             </span>
           )}
-          {!transformedProduct.inStock && (
-            <span className="bg-gray-600 text-white text-xs font-semibold px-2 py-0.5 rounded">
-              SOLD OUT
-            </span>
-          )}
         </div>
 
         {/* Wishlist Button */}
@@ -209,12 +202,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         {/* Floating Cart Button */}
         <button
           onClick={handleAddToCart}
-          disabled={!transformedProduct.inStock}
-          className={`absolute bottom-2 right-2 z-10 p-1.5 rounded-full shadow-sm transition-all ${
-            transformedProduct.inStock
-              ? 'bg-orange-500 hover:bg-orange-600 text-white'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+          className="absolute bottom-2 right-2 z-10 p-1.5 rounded-full shadow-sm transition-all bg-orange-500 hover:bg-orange-600 text-white"
         >
           <ShoppingCart size={16} />
         </button>

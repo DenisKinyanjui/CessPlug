@@ -110,8 +110,7 @@ export interface AdminProductFilters {
   category?: string;
   brand?: string;
   isActive?: boolean;
-  lowStock?: boolean;
-  sortBy?: 'name' | 'price_low' | 'price_high' | 'stock' | 'rating';
+  sortBy?: 'name' | 'price_low' | 'price_high' | 'rating';
   page?: number;
   limit?: number;
 }

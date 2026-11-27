@@ -114,7 +114,7 @@ const Header: React.FC = () => {
                     <span>My Profile</span>
                   </Link>
                   <Link
-                    to="/chamas"
+                    to="/profile?section=chamas"
                     className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100"
                     onClick={() => setIsProfileDropdownOpen(false)}
                   >
@@ -206,7 +206,7 @@ const Header: React.FC = () => {
                 <span>My Profile</span>
               </Link>
               <Link
-                to="/chamas"
+                to="/profile?section=chamas"
                 className="flex items-center space-x-2 text-gray-700 hover:text-orange-500"
                 onClick={() => setIsMenuOpen(false)}
               >

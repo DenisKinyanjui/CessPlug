@@ -292,8 +292,6 @@ export const getAdvancedProducts = async (options: {
   minPrice?: number;
   maxPrice?: number;
   
-  // Availability filters
-  inStock?: boolean;
   flashDeals?: boolean;
   newArrivals?: boolean;
   
@@ -321,8 +319,6 @@ export const getAdvancedProducts = async (options: {
   if (options.minPrice !== undefined) params.append('minPrice', options.minPrice.toString());
   if (options.maxPrice !== undefined) params.append('maxPrice', options.maxPrice.toString());
   
-  // Add availability filters
-  if (options.inStock !== undefined) params.append('inStock', options.inStock.toString());
   if (options.flashDeals !== undefined) params.append('flashDeals', options.flashDeals.toString());
   if (options.newArrivals !== undefined) params.append('newArrivals', options.newArrivals.toString());
   

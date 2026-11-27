@@ -36,7 +36,7 @@ const TopStrip: React.FC = () => {
             <span className="text-sm">Need Help?</span>
             <Phone className="h-4 w-4" />
             <span className="text-sm text-orange-300 hover:text-orange-500">
-              0757-181-216
+              0748-384-475
             </span>
           </div>
         </div>

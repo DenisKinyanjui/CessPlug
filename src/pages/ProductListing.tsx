@@ -145,11 +145,6 @@ const ProductListCard: React.FC<{
                 {discountPercentage}% OFF
               </span>
             )}
-            {product.stock === 0 && (
-              <span className="bg-gray-600 text-white text-xs font-semibold px-1.5 py-0.5 rounded">
-                SOLD OUT
-              </span>
-            )}
           </div>
         </div>
 
@@ -236,15 +231,10 @@ const ProductListCard: React.FC<{
 
               <button
                 onClick={handleAddToCart}
-                disabled={product.stock === 0}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
-                  product.stock > 0
-                    ? "bg-orange-500 hover:bg-orange-600 text-white"
-                    : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                }`}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all bg-orange-500 hover:bg-orange-600 text-white"
               >
                 <ShoppingCart size={18} />
-                {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
+                Add to Cart
               </button>
             </div>
           </div>

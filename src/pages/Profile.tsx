@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { User, Package, MapPin, LogOut, Camera, Save, Eye, EyeOff, Truck, Plus, Edit, Trash2, Lock } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { User, Package, MapPin, LogOut, Camera, Save, Eye, EyeOff, Truck, Plus, Edit, Trash2, Lock, Users } from 'lucide-react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import SEOHelmet from '../components/SEO/SEOHelmet';
 import { getCurrentUser, updateProfile, logoutUser, addAddress, updateAddress, deleteAddress, setDefaultAddress, changePassword } from '../services/authApi';
 import { getUserOrders } from '../services/orderApi';
 import { User as UserType } from '../types/User';
 import { Order } from '../types/Order';
+import MyChamas from './MyChamas';
+import ChamaDetail from './ChamaDetail';
 
 interface Address {
   _id: string;
@@ -21,6 +23,7 @@ interface Address {
 
 const Profile: React.FC = () => {
   const navigate = useNavigate();
+  const { id: chamaId } = useParams<{ id?: string }>();
   const [searchParams] = useSearchParams();
   const [activeSection, setActiveSection] = useState('account');
   const [showOldPassword, setShowOldPassword] = useState(false);
@@ -104,8 +107,8 @@ const Profile: React.FC = () => {
         setIsPageLoading(true);
         setError('');
         
-        const sectionParam = searchParams.get('section');
-        if (sectionParam && ['account', 'orders', 'address', 'logout'].includes(sectionParam)) {
+        const sectionParam = chamaId ? 'chamas' : searchParams.get('section');
+        if (sectionParam && ['account', 'orders', 'address', 'chamas', 'logout'].includes(sectionParam)) {
           setActiveSection(sectionParam);
         }
 
@@ -145,7 +148,7 @@ const Profile: React.FC = () => {
     };
 
     loadUserData();
-  }, [searchParams]);
+  }, [searchParams, chamaId]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -410,11 +413,16 @@ const Profile: React.FC = () => {
     { id: 'account', label: 'My Account', icon: User },
     { id: 'orders', label: 'Order History', icon: Package },
     { id: 'address', label: 'Address', icon: MapPin },
+    { id: 'chamas', label: 'My Chamas', icon: Users },
     { id: 'logout', label: 'Logout', icon: LogOut },
   ];
 
   const renderContent = () => {
     switch (activeSection) {
+      case 'chamas':
+        return chamaId
+          ? <ChamaDetail embedded />
+          : <MyChamas embedded />;
       case 'account':
         return (
           <div className="space-y-4 sm:space-y-6">
@@ -902,7 +910,7 @@ const Profile: React.FC = () => {
                 </div>
 
                 {/* Navigation Menu */}
-                <nav className="grid grid-cols-4 md:grid-cols-1 lg:grid-cols-1 gap-2">
+                <nav className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-1 gap-2">
                   {sidebarItems.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -913,6 +921,7 @@ const Profile: React.FC = () => {
                             setShowLogoutModal(true);
                           } else {
                             setActiveSection(item.id);
+                            navigate(`/profile?section=${item.id}`);
                           }
                         }}
                         className={`w-full flex items-center space-x-2 px-3 sm:px-4 py-2 sm:py-3 rounded-lg border-2 transition-all text-xs sm:text-sm ${
