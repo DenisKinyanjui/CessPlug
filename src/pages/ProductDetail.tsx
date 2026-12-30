@@ -464,14 +464,14 @@ const ProductDetail: React.FC = () => {
                     </button> */}
                   </div>
                   {/* Mobile chama button - shown full width on small screens */}
-                  <button
+                  {/* <button
                     onClick={handleRedeemWithChama}
                     className="sm:hidden w-full flex items-center justify-center space-x-3 mt-3 py-3 px-6 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors"
                     title="Redeem with your chama group credit"
                   >
                     <Gift className="w-4 h-4" />
                     <span>Redeem with Chama</span>
-                  </button>
+                  </button> */}
                 </div>
               </div>
 
