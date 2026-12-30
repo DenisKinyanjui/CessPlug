@@ -178,7 +178,7 @@ const ProductDetail: React.FC = () => {
       if (typeof navigator.share === "function") {
         await navigator.share({
           title: product.name,
-          text: `Check out this product on CessPlug!\n\n${product.name}`,
+          // text: `Check out this product on CessPlug!\n\n${product.name}`,
           url: productUrl,
         });
         toast.success("Product shared successfully.");
