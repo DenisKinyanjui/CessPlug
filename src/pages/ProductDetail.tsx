@@ -181,7 +181,7 @@ const ProductDetail: React.FC = () => {
           // text: `Check out this product on CessPlug!\n\n${product.name}`,
           url: productUrl,
         });
-        toast.success("Product shared successfully.");
+        // toast.success("Product shared successfully.");
       } else {
         await copyToClipboard(productUrl);
         toast.success("Product link copied to clipboard.");
