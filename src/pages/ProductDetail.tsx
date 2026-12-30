@@ -454,14 +454,14 @@ const ProductDetail: React.FC = () => {
                       <span className="sm:hidden text-xs">Order</span>
                     </button>
 
-                    <button
+                    {/* <button
                       onClick={handleRedeemWithChama}
                       className="hidden sm:flex items-center justify-center space-x-3 py-3 px-6 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-colors"
                       title="Redeem with your chama group credit"
                     >
                       <Gift className="w-4 h-4 sm:w-5 sm:h-5" />
                       <span>Redeem</span>
-                    </button>
+                    </button> */}
                   </div>
                   {/* Mobile chama button - shown full width on small screens */}
                   <button
@@ -476,7 +476,7 @@ const ProductDetail: React.FC = () => {
               </div>
 
               {/* Payment Security - Moved inside sticky container */}
-              <div className="bg-orange-50 border border-orange-100 rounded-lg p-4 mt-4 mb-4">
+              {/* <div className="bg-orange-50 border border-orange-100 rounded-lg p-4 mt-4 mb-4">
                 <div className="flex items-center space-x-3 mb-3">
                   <Shield className="text-orange-600" size={20} />
                   <span className="font-semibold text-orange-800">
@@ -498,10 +498,10 @@ const ProductDetail: React.FC = () => {
                     256-bit SSL encryption
                   </span>
                 </div>
-              </div>
+              </div> */}
 
               {/* Additional Info */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gray-200">
+              {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gray-200">
                 <div className="flex items-start space-x-3">
                   <div className="bg-orange-100 p-2 rounded-full">
                     <Truck className="text-orange-600" size={20} />
@@ -521,7 +521,7 @@ const ProductDetail: React.FC = () => {
                     <p className="text-sm text-gray-600">1-year manufacturer</p>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Product Description */}
               {product.description && (
