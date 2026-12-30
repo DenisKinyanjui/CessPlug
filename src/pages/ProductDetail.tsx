@@ -25,6 +25,34 @@ import { getProductBySlug } from "../services/productApi";
 import { checkChamaEligibility } from "../services/chamaApi";
 import { Product } from "../types/Product";
 import { ChamaEligibility } from "../types/Chama";
+import { toast } from "react-toastify";
+
+const copyToClipboard = async (text: string) => {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (error) {
+      console.warn("Clipboard API unavailable; trying the browser fallback.", error);
+    }
+  }
+
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+
+  try {
+    textArea.select();
+    if (!document.execCommand("copy")) {
+      throw new Error("The browser could not copy the product link.");
+    }
+  } finally {
+    document.body.removeChild(textArea);
+  }
+};
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -37,6 +65,7 @@ const ProductDetail: React.FC = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isSharing, setIsSharing] = useState(false);
   
   // Chama related states
   const [chamaEligibility, setChamaEligibility] = useState<ChamaEligibility | null>(null);
@@ -136,6 +165,37 @@ const ProductDetail: React.FC = () => {
     product.images?.length > 0
       ? product.images
       : ["https://via.placeholder.com/600x600?text=No+Image+Available"];
+  const productUrl = new URL(
+    `/product/${encodeURIComponent(product.slug || id || product._id)}`,
+    window.location.origin
+  ).toString();
+
+  const handleShareProduct = async () => {
+    if (isSharing) return;
+
+    setIsSharing(true);
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({
+          title: product.name,
+          text: `Check out this product on CessPlug!\n\n${product.name}`,
+          url: productUrl,
+        });
+        toast.success("Product shared successfully.");
+      } else {
+        await copyToClipboard(productUrl);
+        toast.success("Product link copied to clipboard.");
+      }
+    } catch (shareError) {
+      if (shareError instanceof DOMException && shareError.name === "AbortError") {
+        return;
+      }
+      console.error("Unable to share product:", shareError);
+      toast.error("Unable to share or copy this product link.");
+    } finally {
+      setIsSharing(false);
+    }
+  };
 
   const handleAddToCart = () => {
     dispatch(
@@ -198,9 +258,12 @@ const ProductDetail: React.FC = () => {
   return (
     <>
       <SEOHelmet
-        title={`${product.name} - VinkyShopping`}
-        description={`Buy ${product.name} online at best price. ${product.category.name} with ${product.rating} star rating. Free delivery and secure payment.`}
+        title={`${product.name} - CessPlug`}
+        description={product.description}
         keywords={`${product.name}, ${product.brand.name}, ${product.category.name}, electronics, online shopping`}
+        image={productImages[selectedImage]}
+        url={productUrl}
+        type="product"
       />
 
       <div className="min-h-screen bg-gray-50 pb-20 sm:pb-0">
@@ -300,6 +363,15 @@ const ProductDetail: React.FC = () => {
                     • {product.brand.name}
                   </span>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleShareProduct}
+                  disabled={isSharing}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-orange-600 px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Share2 size={18} />
+                  {isSharing ? "Sharing..." : "Share Product"}
+                </button>
               </div>
 
               {/* Price Section */}

@@ -1,3 +1,7 @@
+/  https://cessplug-server.onrender.com/share/home  200!
+/product/*  https://cessplug-server.onrender.com/share/product/:splat  200!
+/products  https://cessplug-server.onrender.com/share/products  200!
+
 https://vinskyshopping.co.ke/*     https://vinskyshopping.com/:splat   301!
 https://www.vinskyshopping.co.ke/* https://vinskyshopping.com/:splat   301!
 

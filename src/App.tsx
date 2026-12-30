@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import { Provider } from "react-redux";
 import { HelmetProvider } from "react-helmet-async";
+import { ToastContainer } from "react-toastify";
 import { store } from "./store/store";
 import { AuthProvider } from "./contexts/AuthContext";
 
@@ -147,6 +148,7 @@ function App() {
           <Router>
             <AppContent />
           </Router>
+          <ToastContainer position="top-right" autoClose={3000} />
         </AuthProvider>
       </HelmetProvider>
     </Provider>
